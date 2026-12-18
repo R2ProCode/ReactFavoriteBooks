@@ -21,7 +21,7 @@ namespace ReactFavoriteBooks.Data.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("ReactFavoriteBooks.Data.Book", b =>
+            modelBuilder.Entity("ReactFavoriteBooks.Data.FavoriteBook", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -35,6 +35,9 @@ namespace ReactFavoriteBooks.Data.Migrations
                     b.Property<string>("CoverUrl")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("Note")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("OpenLibraryId")
                         .HasColumnType("nvarchar(max)");
 
@@ -44,28 +47,12 @@ namespace ReactFavoriteBooks.Data.Migrations
                     b.Property<string>("Title")
                         .HasColumnType("nvarchar(max)");
 
-                    b.HasKey("Id");
-
-                    b.ToTable("Books");
-                });
-
-            modelBuilder.Entity("ReactFavoriteBooks.Data.FavoriteBook", b =>
-                {
                     b.Property<int>("UserId")
                         .HasColumnType("int");
 
-                    b.Property<int>("BookId")
-                        .HasColumnType("int");
+                    b.HasKey("Id");
 
-                    b.Property<string>("Notes")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("OpenLibraryId")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.HasKey("UserId", "BookId");
-
-                    b.HasIndex("BookId");
+                    b.HasIndex("UserId");
 
                     b.ToTable("FavoriteBooks");
                 });
@@ -97,26 +84,13 @@ namespace ReactFavoriteBooks.Data.Migrations
 
             modelBuilder.Entity("ReactFavoriteBooks.Data.FavoriteBook", b =>
                 {
-                    b.HasOne("ReactFavoriteBooks.Data.Book", "Book")
-                        .WithMany("FavoriteBooks")
-                        .HasForeignKey("BookId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
                     b.HasOne("ReactFavoriteBooks.Data.User", "User")
                         .WithMany("FavoriteBooks")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.Navigation("Book");
-
                     b.Navigation("User");
-                });
-
-            modelBuilder.Entity("ReactFavoriteBooks.Data.Book", b =>
-                {
-                    b.Navigation("FavoriteBooks");
                 });
 
             modelBuilder.Entity("ReactFavoriteBooks.Data.User", b =>

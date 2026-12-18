@@ -12,11 +12,8 @@ namespace ReactFavoriteBooks.Data
         public int Id { get; set; }
         public string Title { get; set; }
         public string Author { get; set; }
-        public int? PageCount { get; set; }
         public string CoverUrl { get; set; }
-        public string OpenLibraryId { get; set; }
-
-        [JsonIgnore]
-        public List<FavoriteBook> FavoriteBooks { get; set; }
+        public int? PageCount { get; set; }
+        public string OpenLibraryId { get; set; }   
     }
 }

@@ -12,13 +12,8 @@ namespace ReactFavoriteBooks.Web
             }
 
             var client = new HttpClient();
-            List<Book> books = client.GetFromJsonAsync<List<Book>>($"http://books-api.lit-projects.com/books/search?query={query}").Result;
-            foreach (var b in books)
-            {
-                Console.WriteLine(b);
-            }
-
-            return books;
+            //List<Book> books = client.GetFromJsonAsync<List<Book>>($"http://books-api.lit-projects.com/books/search?query={query}").Result;
+            return client.GetFromJsonAsync<List<Book>>($"http://books-api.lit-projects.com/books/search?query={query}").Result;
         }
     }
 }

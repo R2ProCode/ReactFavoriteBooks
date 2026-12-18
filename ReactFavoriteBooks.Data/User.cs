@@ -15,7 +15,6 @@ namespace ReactFavoriteBooks.Data
         [JsonIgnore]
         public string PasswordHash { get; set; }
 
-        [JsonIgnore]
         public List<FavoriteBook> FavoriteBooks { get; set; }
     }
 }

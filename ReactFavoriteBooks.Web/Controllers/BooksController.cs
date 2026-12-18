@@ -36,32 +36,33 @@ namespace ReactFavoriteBooks.Web.Controllers
                 return new List<FavoriteBook>();
             }
 
-            var repo = new BookRepository(_connectionString);
+            var repo = new FavoriteBooksRepository(_connectionString);
             return repo.GetFavoriteBooks(user.Id);  
         }
 
         [HttpPost("addtofavorites")]
-        public void AddFavorite(Book book)
+        public void AddFavorite(FavoriteBook favoriteBook)
         {
             var user = GetCurrentUser();
-            var repo = new BookRepository(_connectionString);
-            repo.AddFavoriteBook(book, user.Id, book.OpenLibraryId);
+            var repo = new FavoriteBooksRepository(_connectionString);
+            favoriteBook.UserId = user.Id;
+            repo.AddFavoriteBook(favoriteBook);
         }
 
         [HttpPost("removefromfavorites")]
         public void RemoveFavorite(RemoveFavoriteViewModel viewModel)
         {
             var user = GetCurrentUser();
-            var repo = new BookRepository(_connectionString);
-            repo.RemoveFavoriteBook(user.Id, viewModel.OpenLibraryId);
+            var repo = new FavoriteBooksRepository(_connectionString);
+            repo.RemoveFavoriteBook(user.Id, viewModel.Id);
         }
 
         [HttpPost("setnote")]
-        public void SetNote(FavoriteBook favoriteBook)
+        public void SetNote(NoteViewModel viewModel)
         {
             var user = GetCurrentUser();
-            var repo = new BookRepository(_connectionString);
-            repo.UpdateNotes(favoriteBook, user.Id);
+            var repo = new FavoriteBooksRepository(_connectionString);
+            repo.UpdateNotes(viewModel.Notes, viewModel.Id);
         }
 
         private User GetCurrentUser()

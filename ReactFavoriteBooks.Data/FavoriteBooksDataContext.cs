@@ -22,12 +22,8 @@ public class FavoriteBooksDataContext : DbContext
         {
             relationship.DeleteBehavior = DeleteBehavior.Restrict;
         }
-
-        modelBuilder.Entity<FavoriteBook>()
-                .HasKey(fb => new { fb.UserId, fb.BookId });
     }
 
-    public DbSet<Book> Books { get; set; }
     public DbSet<User> Users { get; set; }
     public DbSet<FavoriteBook> FavoriteBooks { get; set; }
 }

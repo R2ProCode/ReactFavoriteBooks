@@ -28,13 +28,15 @@ const Search = () => {
 
         setIsLoading(true);
         try {
-            const { data } = await getAxios().get(`/api/books/search?query=${searchText}`);
+            const { data } = await getAxios().get(`/api/books/search?query=${encodeURIComponent(searchText) }`);
             setBooks(data);
         } catch (err) {
             console.error(err);
         } finally {
             setIsLoading(false);
         }
+        console.log(books[0]);
+
     };
 
     const onFavoriteToggleClick = async (book) => {
@@ -69,13 +71,19 @@ const Search = () => {
                             </button>
                         </div>
                     </form>
-
-                    {books.length > 0 && (
+                    {isLoading && (
+                        <div className="text-center">
+                            <div className="spinner-border text-primary" role="status" style={{ width: '5rem', height: '5rem' }}>
+                                <span className="visually-hidden">Loading...</span>
+                            </div>
+                        </div>
+                    )}
+                    {!isLoading && books.length > 0 && (
                         <div className="row">
                             {books.map((book) => {
                                 const title = book.title;
                                 const author = book.author;
-                                const pages = book.pageCount || 0;
+                                const pages = book.pageCount || 0   ;
                                 const imageSource = book.coverUrl;
 
                                 return (

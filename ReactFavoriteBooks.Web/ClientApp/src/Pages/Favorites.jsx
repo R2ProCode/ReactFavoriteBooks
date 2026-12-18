@@ -30,7 +30,7 @@ const Favorites = () => {
 
             <div className="row">   
                 {favorites.map(fb => <FavoriteRow
-                    key={fb.book.id}
+                    key={fb.id}
                     favoriteBook={fb}
                     getFavorites={getFavorites} />)}
             </div>

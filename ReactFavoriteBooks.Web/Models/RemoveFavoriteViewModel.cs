@@ -2,6 +2,6 @@
 {
     public class RemoveFavoriteViewModel
     {
-        public string OpenLibraryId { get; set; }
+        public int Id { get; set; }
     }
 }
